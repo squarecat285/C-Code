@@ -18,7 +18,7 @@
 | [P2615 [NOIP 2015 提高组] 神奇的幻方](https://www.luogu.com.cn/problem/P2615) | [`P2615_magic_square.c`](P2615_magic_square.c) |
 | [P5730 【深基5.例10】显示屏](https://www.luogu.com.cn/problem/P5730) | [`P5730_display.c`](P5730_display.c) |
 | [P1554 [USACO06DEC] 梦中的统计 Dream Counting B](https://www.luogu.com.cn/problem/P1554) | [`P1554_dream_counting.c`](P1554_dream_counting.c) |
-| [P2141 [NOIP 2014 普及组] 珠心算测验](https://www.luogu.com.cn/problem/P2141) | — |
+| [P2141 [NOIP 2014 普及组] 珠心算测验](https://www.luogu.com.cn/problem/P2141) | [`P2141_mental_arithmetic.c`](P2141_mental_arithmetic.c) |
 | [P1614 爱与愁的心痛](https://www.luogu.com.cn/problem/P1614) | — |
 | [P2911 [USACO08OCT] Bovine Bones G](https://www.luogu.com.cn/problem/P2911) | — |
 | [P1161 开灯](https://www.luogu.com.cn/problem/P1161) | — |
@@ -57,3 +57,4 @@
 - **数组作函数参数会退化成指针**，函数里的 `sizeof(a)` 拿到的是指针大小，不是数组长度 —— 长度必须单独传一个参数。这条在 P1009 的高精度里已经用过了。
 - **这一组会反复出现的四个套路**：计数数组（`cnt[x]++`）、标记数组（`vis[x] = 1`）、前缀和（`sum[i] = sum[i-1] + a[i]`）、二维模拟填表（蛇形方阵、杨辉三角、棋盘染色）。
 - **数组你不是第一次见。** P1055 按下标取 ISBN 的各位数字、P4414 的排序网络 + `s[i] - 'A'` 查表、P1720 的 `long long s[48]`、P1009 一格一位的高精度、P1980 的 `% 10` 拆位 —— 这些都是数组思想，只是这一组开始把它当成主角。
+| P2141 | 算法想对了（两数之和当集合下标），但**错了三回，全部是「想漏一步」而不是「写错一行」**。①第一版数的是「命中次数」不是「不同的和的个数」：`1 2 3 4 5` 输出 4，答案应 3 —— `5 = 1+4 = 2+3` 被数了两遍。官方样例 `1 2 3 4` 每个和恰好只有一种凑法，所以照样过，**样例过≠对**。②第一版 `num[10005]` 装不下两数之和：最大 10000 + 9999 = 19999，输入 `10000 10000` 直接 `0xC0000005` 崩溃。数组大小要按**和的最大值**算，不是按数本身的最大值算。③加去重数组时把赋值写成比较：`used[s] == 1;`，gcc 报 `statement with no effect [-Wunused-value]`，这一行什么也没做。**最后一版把两种状态并进一个数组**：`mark` 取 0/1/2 = 不在集合 / 在且没数过 / 在且数过，去重数组整个省掉，栈从 160 KB 降到 20 KB（`gcc -fstack-usage` 实测 160144 → 20496 字节）。**还有个教训**：改成一个数组后，读取那行写成 `scanf("%d", &t)` 却忘了 `a[i] = t;`，`a[]` 从头到尾没赋过值，gcc 零警告、输出恒为 1 —— 判断有没有漏赋值，就看「读进来的数有没有落进数组」。 |
