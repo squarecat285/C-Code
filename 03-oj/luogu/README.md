@@ -8,6 +8,7 @@
 | [【入门2】分支结构](https://www.luogu.com.cn/training/101) | [`intro-2-branch/`](intro-2-branch/) | 18 |
 | [【入门3】循环结构](https://www.luogu.com.cn/training/102) | [`intro-3-loop/`](intro-3-loop/) | 21 |
 | [【入门4】数组](https://www.luogu.com.cn/training/103) | [`intro-4-array/`](intro-4-array/) | 20 |
+| [【入门5】字符串](https://www.luogu.com.cn/training/104) | [`intro-5-string/`](intro-5-string/) | 15 |
 
 > 交没交、过没过在洛谷上自己看，这里不记。
 
@@ -27,7 +28,10 @@
 ├── intro-3-loop/             ← 【入门3】循环结构（training/102）
 │   ├── README.md
 │   └── …
-└── intro-4-array/            ← 【入门4】数组（training/103），现在这组
+├── intro-4-array/            ← 【入门4】数组（training/103）
+│   ├── README.md
+│   └── …
+└── intro-5-string/           ← 【入门5】字符串（training/104），现在这组
     ├── README.md
     └── …
 ```
