@@ -21,7 +21,7 @@ https://www.luogu.com.cn/
     └── …
 ```
 
-目前已经有 `intro-1-sequence/`（顺序结构）、`intro-2-branch/`（分支结构）、`intro-3-loop/`（循环结构）、`intro-4-array/`（数组）四个文件夹。
+目前已经有 `intro-1-sequence/`（顺序结构）、`intro-2-branch/`（分支结构）、`intro-3-loop/`（循环结构）、`intro-4-array/`（数组）、`intro-5-string/`（字符串）五个文件夹。每进一个新题单就新建一个文件夹，按 `intro-<序号>-<英文关键词>/` 命名。
 
 ### 命名约定
 
@@ -62,18 +62,22 @@ P1008_three_division.c
 
 ## PTA
 
-<https://pintia.cn/> → 题目集 → **团体程序设计天梯赛-练习集** → L1 基础级
+<https://pintia.cn/> → 题目集 → **团体程序设计天梯赛-练习集** → L1 基础级，
+以及课程里的 **实验3**（第三章 选择结构）和 **实验4**（第四章 循环结构）。
 
-目录：[`PTA/`](PTA/)，题目多但不分组，直接平铺在 `PTA/` 下：
+目录：[`PTA/`](PTA/)，题目不分组，直接平铺在 `PTA/` 下：
 
 ```
 03-oj/PTA/
 ├── README.md
-├── L1-002_print_hourglass.c
-└── L1-003_digit_count.c
+├── L1-002_print_hourglass.c      ← 天梯赛，用题目编号
+├── 3.01_divisible_by_357.c       ← 实验3，两位补零
+└── 4.06_verify_id.c              ← 实验4，同一套编号
 ```
 
-命名同样用题目编号开头：`L1-002_print_hourglass.c`。头注释、`坑：` 字段、不记提交状态，规矩跟洛谷那边一样。
+命名分两套：天梯赛用题目编号开头 `L1-002_print_hourglass.c`；实验题用「实验号.题号_描述」
+（`3.xx_` / `4.xx_`），题号补成两位，这样按文件名排序就是做题顺序。
+头注释、`坑：` 字段、不记提交状态，规矩跟洛谷那边一样。
 
 ## 以后加别的平台
 
