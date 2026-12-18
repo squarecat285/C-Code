@@ -15,10 +15,10 @@
 int main()
 {
     long long N;
-    if (scanf("%lld", &N )!= 1)
+    if (scanf("%lld", &N) != 1)
         return 1;
-    unsigned long long N3 = N * N * N;
-    long long a[N];
+    long long N3 = N * N * N;
+    int a[N];
     for (int i = 0; i < N; i++)
     {
         a[i] = N * N - N + 1 + 2 * i;
